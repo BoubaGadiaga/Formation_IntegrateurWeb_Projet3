@@ -22,6 +22,18 @@ const slides = [
 const arrow_left = document.querySelector('.arrow_left')
 const arrow_right = document.querySelector('.arrow_right')
 
+//Création des dots
+const dots = document.querySelector('.dots')
+for (let i = 0; i < slides.length; i++) {
+	const dot = document.createElement('div')
+	dot.classList.add('dot')
+	dots.appendChild(dot)
+}
+
+//Ajout de la classe dot_selected
+let currentSlide = 0
+dots.children[currentSlide].classList.add('dot_selected')
+
 //Ecoute de chaqu fleche
 arrow_right.addEventListener('click', () => {
 	alert('Vous avez cliquez sur la droite')
