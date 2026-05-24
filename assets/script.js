@@ -17,27 +17,56 @@ const slides = [
 	}
 ]
 
-
 // Selection des flèches
-const arrow_left = document.querySelector('.arrow_left')
-const arrow_right = document.querySelector('.arrow_right')
+const arrowLeft = document.querySelector('.arrow_left')
+const arrowRight = document.querySelector('.arrow_right')
 
 //Création des dots
-const dots = document.querySelector('.dots')
+const dotConteneur = document.querySelector('.dots')
 for (let i = 0; i < slides.length; i++) {
 	const dot = document.createElement('div')
 	dot.classList.add('dot')
-	dots.appendChild(dot)
+	dotConteneur.appendChild(dot)
 }
 
-//Ajout de la classe dot_selected
-let currentSlide = 0
-dots.children[currentSlide].classList.add('dot_selected')
+//Selection de l'image et du tagLine
+const banner_img = document.querySelector('.banner-img')
+const banner_tagLine = document.querySelector('#banner p')
 
-//Ecoute de chaqu fleche
-arrow_right.addEventListener('click', () => {
-	alert('Vous avez cliquez sur la droite')
+//Fonction pour afficher la slide
+function showSlide(index) {
+	if (index < 0) {
+		index = slides.length - 1
+	}
+	else if (index >= slides.length) {
+		index = 0
+	}
+	banner_img.src = `./assets/images/slideshow/${slides[index].image}`
+	banner_tagLine.innerHTML = slides[index].tagLine
+
+	//Ajout de la classe dot_selected au dot correspondant à la slide affichée
+	for (let i = 0; i < dotConteneur.children.length; i++) {
+		if (i === index) {
+			dotConteneur.children[i].classList.add('dot_selected')
+		}
+		else {
+			dotConteneur.children[i].classList.remove('dot_selected')
+		}
+	}
+	return index
+}
+
+let currentSlide = 0
+showSlide(currentSlide)
+
+
+//Ecoute de chaque fleche
+arrowRight.addEventListener('click', () => {
+	currentSlide++
+	currentSlide = showSlide(currentSlide)
 })
-arrow_left.addEventListener('click', () => {
-	alert('vous avez cliquez sur la gauche')
+arrowLeft.addEventListener('click', () => {
+	currentSlide--
+	currentSlide = showSlide(currentSlide)
 })
+
