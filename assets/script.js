@@ -70,3 +70,7 @@ arrowLeft.addEventListener('click', () => {
 	currentSlide = showSlide(currentSlide)
 })
 
+//Changement de slide toutes les 5 secondes
+setInterval(() => {
+	currentSlide = showSlide(++currentSlide)
+}, 5000)
